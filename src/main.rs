@@ -79,7 +79,7 @@ async fn main() -> Result<()> {
     for ticket in &tickets {
         vault::save_ticket(&configuration.vault_directory, ticket)?;
         for journey in &ticket.journeys {
-            calendar.upsert(journey);
+            calendar.upsert(journey)?;
         }
     }
     calendar.publish(&configuration.object_storage).await?;

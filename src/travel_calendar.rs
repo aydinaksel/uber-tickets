@@ -30,7 +30,7 @@ impl TravelCalendar {
         Ok(Self { calendar })
     }
 
-    pub fn upsert(&mut self, journey: &Journey) {
+    pub fn upsert(&mut self, journey: &Journey) -> Result<()> {
         let uid = journey.ticket_number.as_str();
         self.calendar
             .components
@@ -38,7 +38,9 @@ impl TravelCalendar {
 
         let summary = format!("Train to {}", journey.destination_station);
         let departure = journey.departure.with_timezone(&Utc);
-        let arrival = departure + Duration::hours(JOURNEY_DURATION_HOURS);
+        let arrival = departure
+            .checked_add_signed(Duration::hours(JOURNEY_DURATION_HOURS))
+            .ok_or_else(|| anyhow!("ticket {uid} departs too late to add the journey duration"))?;
         let event = Event::new()
             .uid(uid)
             .summary(&summary)
@@ -47,6 +49,7 @@ impl TravelCalendar {
             .ends(arrival)
             .done();
         self.calendar.push(event);
+        Ok(())
     }
 
     pub async fn publish(&self, storage: &ObjectStorage) -> Result<()> {
