@@ -15,7 +15,7 @@ chrono = "0.4"
 chrono-tz = "0.9"
 regex = "1"
 tracing = "0.1"
-service-telemetry = { git = "https://github.com/aydinaksel/service-telemetry", tag = "v0.2.0", features = ["otlp"] }
+service-telemetry = { git = "https://github.com/aydinaksel/service-telemetry", tag = "v0.2.1", features = ["otlp"] }
 anyhow = "1"
 
 [lints.clippy]
