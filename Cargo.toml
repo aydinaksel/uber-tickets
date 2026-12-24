@@ -19,6 +19,11 @@ service-telemetry = { git = "https://github.com/aydinaksel/service-telemetry", t
 anyhow = "1"
 
 [lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+
 # Don't panic
 unwrap_used = "deny"
 expect_used = "deny"

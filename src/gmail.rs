@@ -164,8 +164,7 @@ pub fn parse_pdf_legs(text: &str) -> Result<Vec<Journey>> {
 
 fn resolve_station(crs_code: &str, fallback_name: &str) -> String {
     stations::canonical_station_name(crs_code)
-        .map(str::to_owned)
-        .unwrap_or_else(|| fallback_name.trim().to_owned())
+        .map_or_else(|| fallback_name.trim().to_owned(), str::to_owned)
 }
 
 fn extract_pdf(message: &Message) -> Option<(String, Vec<u8>)> {
@@ -189,7 +188,7 @@ fn combine(travel_date: NaiveDate, departure_time: NaiveTime) -> Result<DateTime
 mod tests {
     use super::parse_pdf_legs;
 
-    const RETURN_TICKET: &str = r#"AABWDN5295N
+    const RETURN_TICKET: &str = r"AABWDN5295N
 
 07 Aug 2026 YRK - KGX
 
@@ -231,7 +230,7 @@ Ticket Number AABWDN5295L
 Purchased on 03 July 2026
 
 Powered by TCPDF (www.tcpdf.org)
-"#;
+";
 
     #[test]
     fn parses_both_legs_of_a_return_ticket() {
