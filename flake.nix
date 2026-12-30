@@ -42,7 +42,10 @@
             allowBuiltinFetchGit = true;
           };
           nativeBuildInputs = [ pkgs.pkg-config ];
-          buildInputs = [ pkgs.openssl ];
+          buildInputs = [
+            pkgs.openssl
+            pkgs.aws-lc
+          ];
         };
       });
 
