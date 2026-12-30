@@ -4,7 +4,9 @@ use chrono::{Duration, Utc};
 use icalendar::{Calendar, Component, Event, EventLike};
 use object_store::aws::{AmazonS3, AmazonS3Builder};
 use object_store::path::Path as ObjectPath;
-use object_store::{Attribute, AttributeValue, Attributes, ObjectStore, PutOptions, PutPayload};
+use object_store::{
+    Attribute, AttributeValue, Attributes, ObjectStore, ObjectStoreExt, PutOptions, PutPayload,
+};
 use tracing::{event, Level};
 
 use crate::secrets::ObjectStorage;
